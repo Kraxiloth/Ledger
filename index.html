@@ -1,15 +1,16 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ledger · Prototype</title>
-<link rel="stylesheet" href="https://data.sorcery.no/ui/v1/tokens.css">
-<link rel="stylesheet" href="https://data.sorcery.no/ui/v1/themes/sorcery.css">
-<link rel="stylesheet" href="https://data.sorcery.no/ui/v1/themes/light.css">
-<link rel="stylesheet" href="https://data.sorcery.no/ui/v1/themes/void.css">
-<link rel="stylesheet" href="https://data.sorcery.no/ui/v1/themes/parchment.css">
-<link rel="stylesheet" href="https://data.sorcery.no/ui/v1/base.css">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Ledger · Release Candidate</title>
+<link href="https://data.sorcery.no/ui/v1/tokens.css" rel="stylesheet"/>
+<link href="./themes/sorcery.css" rel="stylesheet"/>
+<link href="./themes/light.css" rel="stylesheet"/>
+<link href="./themes/void.css" rel="stylesheet"/>
+<link href="./themes/parchment.css" rel="stylesheet"/>
+<link href="https://data.sorcery.no/ui/v1/base.css" rel="stylesheet"/>
 <script>try{const t=localStorage.getItem('sorcery-theme');if(['sorcery','light','void','parchment'].includes(t))document.documentElement.dataset.theme=t}catch{}</script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:var(--sorcery-bg);color:var(--sorcery-text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -207,154 +208,366 @@ main{padding-top:20px}.notice{background:var(--sorcery-warning-surface);border:1
 #deckTableInspect.table-site .tableinspectframe{display:block;position:relative;width:min(88vw,112vh);aspect-ratio:1039/744;overflow:hidden;border-radius:12px}
 #deckTableInspect.table-site img{position:absolute;left:50%;top:50%;width:71.6073%;height:139.6505%;max-width:none;max-height:none;transform:translate(-50%,-50%) rotate(90deg);object-fit:contain}
 .tableviewcontrols{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0}.tableviewcontrols label{margin-left:auto}.tableviewcontrols select{max-width:100%}.tableviewcontrols button[aria-pressed=true]{background:var(--sorcery-surface-active);color:var(--sorcery-text-accent);border-color:var(--sorcery-accent)}.tablezone h4{font-size:13px;color:var(--sorcery-text-muted);margin:12px 0}@media(max-width:500px){.tableviewcontrols label{margin-left:0;width:100%}}
+
+
+/* Ledger visual redesign - additive styling, original app logic preserved */
+:root{--ledger-gold:#c6a365;--ledger-ink:#10141b;--ledger-outline:#343b47}
+body{background:var(--sorcery-bg);letter-spacing:.005em}
+header{position:relative;background:var(--sorcery-header-bg);border-bottom:1px solid var(--sorcery-border);z-index:30}
+header .wrap{padding-top:12px;padding-bottom:12px}
+.top{min-height:44px}.top h1{font-size:26px;letter-spacing:-.04em}.top h1 small{font-size:11px!important;letter-spacing:0}
+.viewtabs{gap:7px;margin-top:11px}.viewtab{padding:10px 15px;transition:background .15s,border-color .15s}
+.viewtab.active{background:var(--sorcery-surface-active);box-shadow:inset 0 -2px var(--sorcery-accent)}
+.collectionfiles{gap:7px}.headmenu>summary,.viewtab,button,select,input{transition:border-color .14s,background-color .14s}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--sorcery-accent);outline-offset:2px}
+.ledger-hero{position:relative;isolation:isolate;overflow:hidden;min-height:174px;background:#101923 center 43%/cover no-repeat;border-bottom:1px solid var(--sorcery-border)}
+.ledger-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(9,12,18,.92),rgba(9,12,18,.58) 38%,rgba(9,12,18,.12) 78%),linear-gradient(0deg,var(--sorcery-bg),transparent 58%)}
+.ledger-hero-inner{max-width:2520px;margin:auto;padding:30px 22px 22px;display:flex;justify-content:space-between;gap:20px;align-items:flex-end;min-height:174px}
+.ledger-hero h2{font:italic 32px Georgia,serif;color:#f1e9dc;margin:0 0 6px;text-shadow:0 2px 14px #000b}
+.ledger-hero p{font:italic 17px Georgia,serif;color:#d2d6db;margin:0}
+.ledger-art-controls{display:flex;align-items:center;gap:8px;color:#e1e4e8;font-size:12px;background:#10141cba;border:1px solid #ffffff30;padding:5px 7px;border-radius:8px;backdrop-filter:blur(8px)}
+.ledger-art-controls button{min-width:32px;min-height:32px;padding:4px 8px;background:#222936cc;color:#f3f0e8;border-color:#ffffff2b}
+.ledger-art-controls button:hover{border-color:var(--ledger-gold)}
+.ledger-art-controls .art-title{max-width:135px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ledger-hero[hidden]{display:none!important}
+.toolbar{margin-top:13px}.toolbar #search{font-size:14px;padding-left:14px}
+main{padding-top:16px}.quickfilters{background:var(--sorcery-surface);border-radius:10px;padding:12px 15px}.filterrow{margin:5px 0}
+.stats{margin-top:12px;margin-bottom:14px}.grid{gap:12px}.card{border-radius:10px;transition:border-color .15s,transform .15s}.card:hover{border-color:var(--sorcery-border-accent)}
+.card .art{padding:7px 7px 0}.card .info{padding:10px}.card .name{font-size:14px}.card .meta{font-size:12px}
+@media(min-width:1500px){.grid{grid-template-columns:repeat(auto-fill,minmax(225px,1fr))}}
+@media(min-width:1100px) and (max-width:1499px){.grid{grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}}
+.listworkspace,.listnav,.deckpreview,.pfpanel,.pfmetric{border-radius:10px}
+/* Keep all existing sections and IDs. Mobile reduces chrome without hiding capabilities. */
+@media(max-width:700px){
+ header .wrap{padding:8px 12px 10px}.top h1{font-size:23px}.top h1 small{display:none}
+ #ledgerSupportMenu>summary{font-size:11px;padding:6px;min-height:38px}
+ #ledgerUserMenu>summary{min-height:38px}#ledgerAccountAvatar{width:24px;height:24px}
+ #ledgerAccountName{max-width:78px}#ledgerSyncStatus{width:10px;height:10px;flex-basis:10px}
+ .ledger-hero{min-height:100px;background-position:center 42%}.ledger-hero-inner{min-height:100px;padding:15px 12px 10px;align-items:flex-end}
+ .ledger-hero h2{font-size:20px}.ledger-hero p{font-size:11px}.ledger-art-controls{padding:3px;gap:3px}.ledger-art-controls .art-title{display:none}.ledger-art-controls button{min-width:28px;min-height:28px;font-size:12px}
+ .toolbar{margin-top:9px;gap:6px}.toolbar #search{height:42px}.toolbar select{height:40px;min-height:40px;font-size:12px}
+ .viewtabs{margin-top:9px;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}.viewtabs>.viewtab{height:39px;min-height:39px;padding:6px;font-size:13px}
+ .collectionfiles{grid-column:1/-1;display:flex;justify-content:flex-end;gap:7px;width:100%}.collectionfiles .headmenu{width:auto}.collectionfiles .headmenu>summary{height:34px;min-height:34px;padding:5px 10px;font-size:12px}
+ main{padding-top:10px}.quicktoggle{height:40px;min-height:40px;margin:5px 0 8px}.quickfilters{margin-bottom:9px}
+ .stats{margin:8px 0 12px;gap:7px}.ownershiptoggle button{height:39px;min-height:39px}.resultcount{font-size:12px}.inventorysort select{height:38px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card .art{padding:4px 4px 0}.card .info{padding:7px}.card .name{font-size:11px}.card .meta{font-size:10px;margin:3px 0 6px}.card .cardprice{font-size:10px}.card .label{font-size:9px}.card .variant{font-size:10px;padding:6px 3px;margin-bottom:5px}.card .qtyrow{gap:3px;flex-wrap:wrap}.card .qtyrow button{width:30px;height:32px}.card .qtyrow input{width:37px;padding:5px 1px}.card .total{font-size:10px;margin-left:0}.card .nameprice{gap:3px}
+ .collectiongoalgrid{grid-template-columns:1fr}.pfmetrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:370px){.ledger-hero h2{font-size:17px}.grid{gap:5px}.card .qtyrow button{width:26px}.card .qtyrow input{width:32px}}
+@media(prefers-reduced-motion:reduce){.card,.viewtab,button,select,input{transition:none}}
+
+
+/* Release Candidate: visible, readable artwork attribution at all viewport sizes. */
+.ledger-art-controls .art-credit{display:flex;flex-direction:column;min-width:0;max-width:230px;line-height:1.25;padding:0 6px 0 3px;text-align:left}
+.ledger-art-controls .art-title{display:block;max-width:none;white-space:normal;overflow:visible;text-overflow:clip;font-weight:650;color:#f3eee5}
+.ledger-art-controls .art-artist{display:block;font-size:11px;color:#d6d2c9;white-space:normal}
+@media(max-width:650px){.ledger-art-controls{flex-wrap:wrap;justify-content:flex-end;max-width:100%}.ledger-art-controls .art-credit{display:flex;flex-basis:100%;max-width:none;padding:2px 4px}.ledger-art-controls .art-title{display:block;font-size:11px}.ledger-art-controls .art-artist{font-size:10px}}
 </style>
-</head>
+<style id="ledger-immersive-v2-css">
+/* Ledger Immersive V2 - presentation layer only. Original IDs, data and handlers retained. */
+:root{--ledger-radius:12px;--ledger-space:clamp(14px,2vw,32px)}
+body{background:var(--sorcery-bg);color:var(--sorcery-text)}
+header{background:var(--sorcery-header-bg);border-bottom:1px solid var(--sorcery-border-subtle);position:relative;z-index:31}
+header .wrap{max-width:2520px;padding:12px var(--ledger-space) 0}
+.top{min-height:52px;gap:14px}.top h1{font-size:29px;font-family:Georgia,serif;font-weight:700;letter-spacing:-.045em}
+.top h1 small{font-size:10px!important;text-transform:uppercase;letter-spacing:.13em;color:var(--sorcery-text-muted)!important}
+.viewtabs{display:flex!important;align-items:center;gap:4px!important;margin:12px 0 0!important;min-height:44px;grid-template-columns:none!important;flex-wrap:wrap}
+.viewtabs>.viewtab{height:43px!important;min-height:43px!important;border-radius:9px 9px 0 0!important;background:transparent;border-color:transparent!important;padding:10px 19px!important;font-weight:600;font-size:13px}
+.viewtabs>.viewtab:hover{background:var(--sorcery-surface-hover)!important}
+.viewtabs>.viewtab.active{background:var(--sorcery-surface-active)!important;color:var(--sorcery-text-accent);border-bottom:2px solid var(--sorcery-accent)!important;box-shadow:none!important}
+.collectionfiles{margin-left:auto;display:flex;align-items:center;gap:8px}
+.collectionfiles .headmenu>summary{background:var(--sorcery-surface);border:1px solid var(--sorcery-border);border-radius:8px;padding:9px 13px}
+.ledger-hero{min-height:210px!important;background-position:center 44%;border-bottom:1px solid var(--sorcery-border-subtle)}
+.ledger-hero::before{background:linear-gradient(90deg,rgba(8,11,16,.89) 0%,rgba(8,11,16,.55) 32%,rgba(8,11,16,.06) 75%),linear-gradient(0deg,var(--sorcery-bg) 0%,rgba(8,11,16,.12) 55%)}
+.ledger-hero-inner{min-height:210px!important;padding:38px var(--ledger-space) 24px;align-items:end}
+.ledger-hero h2{font-size:clamp(26px,3vw,43px);letter-spacing:-.035em;line-height:1.15}
+.ledger-hero p{font-size:clamp(13px,1.3vw,18px)}
+.ledger-art-controls{border-radius:10px;background:rgba(11,15,21,.78)}
+.ledger-commandbar{display:flex;align-items:center;gap:10px;max-width:2520px;margin:0 auto;padding:15px var(--ledger-space) 4px}
+.ledger-commandbar .toolbar{display:grid!important;grid-template-columns:minmax(250px,1fr) repeat(3,minmax(120px,170px));gap:10px;width:100%;margin:0!important}
+.ledger-commandbar .toolbar input,.ledger-commandbar .toolbar select{min-width:0;width:100%;min-height:43px;border-radius:9px;background:var(--sorcery-surface-raised);border:1px solid var(--sorcery-border)}
+.ledger-commandbar #search{background:var(--sorcery-surface);font-size:14px;padding-left:18px}
+.ledger-commandbar #baseToggle{display:none}
+main.appview{max-width:2520px;padding:12px var(--ledger-space) 42px}
+.ledger-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 14px}
+.ledger-section-heading h2{font:normal 25px Georgia,serif;margin:0;color:var(--sorcery-text)}
+.ledger-section-heading p{margin:5px 0 0;color:var(--sorcery-text-muted);font-size:12px}
+.ledger-view-modes{display:flex;gap:4px;background:var(--sorcery-surface);border:1px solid var(--sorcery-border);border-radius:9px;padding:3px}
+.ledger-view-modes button{padding:7px 12px;border:0;background:transparent;border-radius:6px;color:var(--sorcery-text-muted);font-size:12px}
+.ledger-view-modes button[aria-pressed=true]{background:var(--sorcery-primary-surface);color:var(--sorcery-text-accent)}
+.quickfilters{background:var(--sorcery-surface);border:1px solid var(--sorcery-border-subtle);border-radius:var(--ledger-radius);padding:13px 17px}
+.filterrow{margin:5px 0}.chip{border-radius:7px}.chip:hover{border-color:var(--sorcery-accent)}
+.stats{margin-top:14px;margin-bottom:13px}.ownershiptoggle{border-radius:9px;overflow:hidden}.ownershiptoggle button{padding-left:16px;padding-right:16px}
+.grid{gap:13px}.card{border:1px solid var(--sorcery-border-subtle);border-radius:var(--ledger-radius);background:var(--sorcery-surface);overflow:hidden;box-shadow:0 2px 10px var(--sorcery-shadow-color)}
+.card:hover{border-color:var(--sorcery-border-accent);box-shadow:0 7px 22px var(--sorcery-shadow-color)}
+.card .art{padding:8px 8px 0}.card .info{padding:10px}.card .name{font-weight:700}
+body[data-ledger-density=comfortable] .grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+body[data-ledger-density=comfortable] .card .art{padding:11px 11px 0}
+#collectionsView,#listsView,#portfolioView{padding-top:24px}
+.collectiongoalhead,.pfhead,.libraryhead{padding-bottom:17px;border-bottom:1px solid var(--sorcery-border-subtle);margin-bottom:18px}
+.collectiongoalhead h2,.pfhead h2,.libraryhead h2{font-family:Georgia,serif;font-size:27px}
+.collectionprogress,.listnav,.listworkspace,.pfpanel,.pfmetric{border-color:var(--sorcery-border-subtle);border-radius:var(--ledger-radius)}
+.ledger-prototype-note{text-align:center;color:var(--sorcery-text-muted);font-size:11px;padding:10px}
+@media(min-width:1500px){body:not([data-ledger-density=comfortable]) .grid{grid-template-columns:repeat(auto-fill,minmax(205px,1fr))}}
+@media(min-width:950px) and (max-width:1499px){body:not([data-ledger-density=comfortable]) .grid{grid-template-columns:repeat(auto-fill,minmax(195px,1fr))}}
+@media(max-width:800px){
+ header .wrap{padding:8px 12px 0}.top{min-height:43px}.top h1{font-size:25px}
+ .viewtabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;margin:9px 0 0!important}
+ .viewtabs>.viewtab{font-size:11px!important;padding:8px 3px!important;min-height:41px!important;height:41px!important;white-space:nowrap}
+ .collectionfiles{grid-column:1/-1;margin:0 0 7px;justify-content:flex-end}
+ .collectionfiles .headmenu>summary{padding:6px 11px;font-size:11px}
+ .ledger-hero{min-height:115px!important}.ledger-hero-inner{min-height:115px!important;padding:16px 12px 12px;gap:8px}
+ .ledger-hero h2{font-size:21px}.ledger-hero p{font-size:11px}
+ .ledger-commandbar{padding:11px 12px 2px;display:block}
+ .ledger-commandbar .toolbar{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px!important}
+ .ledger-commandbar #search{grid-column:1/-1;min-height:42px}
+ .ledger-commandbar .toolbar select{font-size:12px;min-height:38px}
+ main.appview{padding:12px 12px 30px}.ledger-section-heading{margin-bottom:10px}
+ .ledger-section-heading h2{font-size:21px}.ledger-section-heading p{font-size:11px}
+ .ledger-view-modes button{padding:7px 8px;font-size:10px}
+ .quicktoggle{min-height:38px;height:38px;margin:0 0 8px}
+ .grid,body[data-ledger-density=comfortable] .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .card .art{padding:5px 5px 0}.card .info{padding:7px}
+ .card .name{font-size:11px}.card .meta{font-size:10px}.card .variant{max-width:100%;font-size:10px}
+ .card .qtyrow{gap:3px}.card .qtyrow button{min-width:27px;width:27px}.card .qtyrow input{width:34px}
+ .collectiongoalgrid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+ .top h1 small{display:none}.ledgeraccount{gap:5px}
+ #ledgerSupportMenu>summary{font-size:10px!important;padding:5px!important}
+ .viewtabs>.viewtab{font-size:10px!important}
+ .ledger-hero h2{font-size:18px}.ledger-hero p{font-size:10px}
+ .ledger-art-controls .art-title{display:none}
+ .ledger-section-heading p{max-width:180px}
+ .stats{gap:8px}.ownershiptoggle button{padding:7px 9px;font-size:11px}
+ .resultcount{font-size:11px}.inventorysort select{font-size:11px}
+ .card .nameprice{display:flex;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style><style id="ledger-immersive-v3-css">
+/* V3 refinement - preserve existing DOM IDs and handlers */
+.viewtabs{justify-content:flex-start}
+.collectionfiles{margin-left:0!important;display:flex;gap:6px;align-items:center}
+.collectionfiles .headmenu>summary{border-radius:8px!important;padding:8px 11px!important;font-size:12px}
+.ledger-section-heading{justify-content:flex-end!important;margin:0 0 8px!important;min-height:0}
+.ledger-commandbar{padding-bottom:0!important}
+main#inventoryView{padding-top:7px!important}
+#ledgerViewStatus:empty{min-height:0!important;margin:0!important;padding:0!important}
+.stats{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0!important}
+.stats .collectionfiles{order:4;margin-left:4px!important}
+.stats .resultcount{margin-left:auto}
+.ledger-art-settings{margin-left:6px}
+.ledger-art-settings>summary{font-size:12px;white-space:nowrap}
+.ledger-art-settings .headmenuitems{min-width:185px}
+.ledger-art-settings button[aria-pressed=true]{color:var(--sorcery-text-accent);background:var(--sorcery-surface-active)}
+.ledger-hero{min-height:clamp(250px,23vw,370px)!important;background-position:center 46%!important;background-size:cover!important}
+.ledger-hero-inner{min-height:clamp(250px,23vw,370px)!important;padding-top:40px!important}
+.ledger-hero[data-art-mode=compact]{min-height:105px!important;background-position:center 43%!important}
+.ledger-hero[data-art-mode=compact] .ledger-hero-inner{min-height:105px!important;padding-top:14px!important;padding-bottom:13px!important}
+.ledger-hero[data-art-mode=compact] h2{font-size:22px!important}
+.ledger-hero[data-art-mode=compact] p{font-size:12px!important}
+.ledger-hero::before{background:linear-gradient(90deg,rgba(8,11,16,.85),rgba(8,11,16,.35) 48%,rgba(8,11,16,.08) 85%),linear-gradient(0deg,var(--sorcery-bg),transparent 42%)!important}
+@media(max-width:800px){
+ .ledger-hero{min-height:135px!important;background-position:center 46%!important}
+ .ledger-hero-inner{min-height:135px!important;padding:15px 12px!important}
+ .ledger-hero[data-art-mode=compact]{min-height:75px!important}
+ .ledger-hero[data-art-mode=compact] .ledger-hero-inner{min-height:75px!important;padding:9px 12px!important}
+ .ledger-hero[data-art-mode=compact] h2{font-size:16px!important}
+ .ledger-hero[data-art-mode=compact] p{display:none}
+ .ledger-art-settings>summary{font-size:11px;padding:6px!important}
+ .stats .collectionfiles{order:5;margin-left:auto!important}
+ .ledger-section-heading{margin:5px 0 7px!important}
+ .ledger-commandbar{padding-top:8px!important}
+}
+@media(max-width:480px){
+ .ledger-art-settings{margin-left:0}
+ .ledger-art-settings>summary{font-size:10px;padding:5px!important}
+ .stats .collectionfiles{width:auto;grid-column:auto;margin-bottom:0}
+ .stats .collectionfiles .headmenu>summary{font-size:11px!important;padding:7px!important}
+ .stats .resultcount{margin-left:0}
+}
+
+/* V4: keep view options together and aligned with the ownership filter */
+.stats .ledger-view-modes{margin-left:10px;flex:0 0 auto;align-self:center}
+.stats .ledger-view-modes button{min-height:30px}
+.stats .resultcount{margin-left:auto}
+@media(max-width:800px){
+ .stats .ledger-view-modes{margin-left:0;order:1}
+ .stats .resultcount{order:2;margin-left:auto}
+ .stats .inventorysort{order:3}
+ .stats .collectionfiles{order:4}
+}
+@media(max-width:480px){
+ .stats .ownershiptoggle{width:auto;flex:1 1 100%}
+ .stats .ledger-view-modes{margin-left:0}
+ .stats .ledger-view-modes button{font-size:11px}
+}
+</style><style id="ledger-release-candidate-v6-css">
+/* Unified 36px inventory control height, without changing functionality. */
+#inventoryView .stats .ownershiptoggle button,
+#inventoryView .stats .ledger-view-modes button,
+#inventoryView .stats .inventorysort select,
+#inventoryView .stats .collectionfiles .headmenu>summary{
+  box-sizing:border-box!important;height:36px!important;min-height:36px!important;
+  line-height:normal!important;display:flex;align-items:center;justify-content:center;
+  padding:0 11px!important;font-size:12px!important;
+}
+#inventoryView .stats .inventorysort select{display:block!important;padding-right:28px!important;min-width:135px}
+#inventoryView .stats .ledger-view-modes{height:36px;box-sizing:border-box;padding:3px}
+#inventoryView .stats .ledger-view-modes button{height:28px!important;min-height:28px!important;padding:0 11px!important}
+#inventoryView .stats .ownershiptoggle{height:36px}
+#inventoryView .stats .collectionfiles{align-self:center}
+/* Collections should give the same visual feedback as Inventory cards. */
+.collectiongoalcard{transition:border-color .16s ease,box-shadow .16s ease,background-color .16s ease}
+.collectiongoalcard:hover,.collectiongoalcard:focus-within{
+  border-color:var(--sorcery-border-accent)!important;
+  box-shadow:0 7px 22px var(--sorcery-shadow-color);
+  background:var(--sorcery-surface-hover);
+}
+.collectiongoalart{border-radius:6px;overflow:hidden}
+.collectiongoalart img{transition:filter .16s ease}
+.collectiongoalart:hover img{filter:brightness(1.08)}
+.collectiongoalart:focus-visible{outline:2px solid var(--sorcery-focus);outline-offset:3px}
+.ledger-settings-separator{height:1px;background:var(--sorcery-border-subtle);margin:5px 8px}
+.ledger-settings-label{padding:6px 12px 3px;color:var(--sorcery-text-muted);font-size:11px;font-weight:650;letter-spacing:.04em}
+@media(max-width:700px){
+ #inventoryView .stats .ownershiptoggle{height:36px}
+ #inventoryView .stats .ownershiptoggle button,#inventoryView .stats .ledger-view-modes button{font-size:11px!important;padding-left:7px!important;padding-right:7px!important}
+ #inventoryView .stats .inventorysort select{height:36px!important;min-height:36px!important}
+}
+@media(prefers-reduced-motion:reduce){.collectiongoalcard,.collectiongoalart img{transition:none}}
+</style></head>
 <body>
 <header><div class="wrap">
- <div class="top">
-  <h1><a class="ledgerhomelink" href="https://sorcery.no" aria-label="Ledger - return to Sorcery.no">Ledger</a> <small style="color:var(--sorcery-text-subtle);font:12px system-ui">prototype</small></h1>
+<div class="top">
+<h1><a aria-label="Ledger - return to Sorcery.no" class="ledgerhomelink" href="https://sorcery.no">Ledger</a> <small style="color:var(--sorcery-text-subtle);font:12px system-ui">Release Candidate</small></h1>
+<input accept=".csv,text/csv" hidden="" id="curiosaFile" type="file"/>
+<input accept=".json,application/json" hidden="" id="fileInput" type="file"/>
+<input accept=".json,application/json" hidden="" id="deckFileInput" type="file"/>
+<input accept=".json,application/json" hidden="" id="listFileInput" type="file"/>
+<div class="ledgeraccount"><details class="headmenu" id="ledgerSupportMenu"><summary>Support Sorcery.no</summary><div class="headmenuitems"><a href="https://ko-fi.com/ancientworkshop" rel="noopener noreferrer" target="_blank">Ko-fi</a><a href="https://www.paypal.com/donate/?hosted_button_id=D588S55W4AMZL" rel="noopener noreferrer" target="_blank">PayPal</a></div></details><a href="https://sorcery.no/" id="ledgerAccountLogin">Log in</a><details class="headmenu" id="ledgerUserMenu"><summary aria-label="User settings"><img alt="" height="28" hidden="" id="ledgerAccountAvatar" referrerpolicy="no-referrer" width="28"/><span id="ledgerAccountName"></span><span id="ledgerGuestLabel">Settings</span><span aria-hidden="true">▾</span></summary><div class="headmenuitems"><button id="ledgerSettingsOpen" type="button">Overview &amp; settings</button><button id="ledgerPricesOpen" type="button">Prices &amp; Currency</button><div class="ledger-settings-separator" role="separator"></div><div class="ledger-settings-label">Featured artwork</div><button type="button" data-ledger-art-mode="expanded">Expanded banner</button><button type="button" data-ledger-art-mode="compact">Compact banner</button><button type="button" id="ledgerArtNextMenu">Next artwork</button><button hidden="" id="ledgerAccountSaves" type="button">Account &amp; sharing</button><button hidden="" id="ledgerLogout" type="button">Log out</button></div></details><span aria-label="Checking account" id="ledgerSyncStatus" role="img" tabindex="0" title="Checking account"></span></div>
+</div>
 
 
 
-
-
-  <input id="curiosaFile" type="file" accept=".csv,text/csv" hidden>
-  <input id="fileInput" type="file" accept=".json,application/json" hidden>
-  <input id="deckFileInput" type="file" accept=".json,application/json" hidden>
-  <input id="listFileInput" type="file" accept=".json,application/json" hidden>
-
-<div class="ledgeraccount"><details class="headmenu" id="ledgerSupportMenu"><summary>Support Sorcery.no</summary><div class="headmenuitems"><a href="https://ko-fi.com/ancientworkshop" target="_blank" rel="noopener noreferrer">Ko-fi</a><a href="https://www.paypal.com/donate/?hosted_button_id=D588S55W4AMZL" target="_blank" rel="noopener noreferrer">PayPal</a></div></details><a id="ledgerAccountLogin" href="https://sorcery.no/">Log in</a><details class="headmenu" id="ledgerUserMenu"><summary aria-label="User settings"><img id="ledgerAccountAvatar" alt="" width="28" height="28" hidden referrerpolicy="no-referrer"><span id="ledgerAccountName"></span><span id="ledgerGuestLabel">Settings</span><span aria-hidden="true">▾</span></summary><div class="headmenuitems"><button id="ledgerSettingsOpen" type="button">Overview &amp; settings</button><button id="ledgerPricesOpen" type="button">Prices &amp; Currency</button><button id="ledgerAccountSaves" type="button" hidden>Account &amp; sharing</button><button id="ledgerLogout" type="button" hidden>Log out</button></div></details><span id="ledgerSyncStatus" role="img" tabindex="0" aria-label="Checking account" title="Checking account"></span></div>
- </div>
- <button class="mobiletoggle" id="baseToggle" type="button" aria-expanded="false" aria-controls="baseFilters"><span>Filters</span><span class="chev">▾</span></button>
- <div class="toolbar" id="baseFilters">
-  <input id="search" placeholder="Search cards... Separate terms with commas">
-  <select id="setFilter"><option value="">All sets</option></select>
-  <select id="rarityFilter"><option value="">All rarities</option></select>
-  <select id="finishFilter"><option value="">All finishes</option></select>
-
-
- </div>
- <div class="viewtabs" role="tablist">
-  <button class="viewtab active" data-view="inventoryView">Inventory</button>
-  <button class="viewtab" data-view="collectionsView">Collections</button>
-  <button class="viewtab" data-view="listsView">Lists &amp; Decks</button><button class="viewtab" data-view="portfolioView">Portfolio</button><div class="collectionfiles">  <details class="headmenu" id="importMenu"><summary>Import ▾</summary><div class="headmenuitems">
-   <button id="curiosaBtn">Collection CSV</button>
-   <button id="importBtn" title="Restore tracker-specific JSON backup">Ledger backup</button>
-  </div></details>  <details class="headmenu" id="exportMenu"><summary>Export ▾</summary><div class="headmenuitems">
-   <button id="csvExportBtn">Collection CSV</button>
-   <button id="cardNexusExportBtn" title="Export in CardNexus inventory CSV format">CardNexus CSV</button>
-   <button id="exportBtn" title="Export tracker-specific JSON backup">Ledger backup</button>
-  </div></details></div>
- </div>
-</div></header>
-<div id="catalogueLoadProgress" class="catalogueStatus" role="status" aria-live="polite" style="padding:8px 20px">Loading card catalogue...</div>
-<div id="ledgerViewStatus" role="status" aria-live="polite" style="max-width:2520px;margin:6px auto;min-height:18px;padding:0 22px;font-size:12px;color:var(--sorcery-text-muted)"></div>
-<main id="inventoryView" class="appview">
-
-
- <button class="quicktoggle" id="quickToggle" type="button" aria-expanded="true" aria-controls="quickFilters">
-  <span>Quick filters</span><span class="chev">▾</span>
- </button>
- <div class="quickfilters" id="quickFilters">
-  <div class="filterrow" data-tier="type"><span class="filtertitle">Type</span>
-   <button class="chip" data-value="Avatar">Avatar</button><button class="chip" data-value="Minion">Minion</button><button class="chip" data-value="Magic">Magic</button><button class="chip" data-value="Aura">Aura</button><button class="chip" data-value="Artifact">Artifact</button><button class="chip" data-value="Site">Site</button>
-   <button class="clearfilters" id="clearQuick">Clear quick filters</button>
-  </div>
-  <div class="filterrow" data-tier="element"><span class="filtertitle">Element</span>
-   <button class="chip" data-value="Earth">Earth</button><button class="chip" data-value="Fire">Fire</button><button class="chip" data-value="Water">Water</button><button class="chip" data-value="Air">Air</button><button class="chip" data-value="None">None</button><button class="chip" data-value="Multi">Multi</button>
-  </div>
-  <div class="filterrow" data-tier="rarity"><span class="filtertitle">Rarity</span>
-   <button class="chip" data-value="Unique">Unique</button><button class="chip" data-value="Elite">Elite</button><button class="chip" data-value="Exceptional">Exceptional</button><button class="chip" data-value="Ordinary">Ordinary</button>
-  </div>
- </div>
- <div class="stats">  <select hidden id="ownershipFilter"><option value="all">All cards</option><option value="owned">Owned</option><option value="unowned">Unowned</option></select><div class="ownershiptoggle" role="group" aria-label="Cards to show"><button type="button" data-ownership="all" aria-pressed="true">All cards</button><button type="button" data-ownership="owned" aria-pressed="false">Owned</button><button type="button" data-ownership="unowned" aria-pressed="false">Unowned</button></div>
-  <span class="resultcount"><b id="visibleCount">0</b> cards shown</span><label class="inventorysort">  <select aria-label="Inventory sort order" id="sortBy"><option value="name-asc">Name A-Z</option><option value="name-desc">Name Z-A</option><option value="set">Set</option><option value="rarity-asc">Rarity (Ordinary to Unique)</option><option value="rarity">Rarity (Unique to Ordinary)</option><option value="mana-asc">Mana cost (low-high)</option><option value="mana-desc">Mana cost (high-low)</option><option value="threshold-asc">Threshold (low-high)</option><option value="threshold-desc">Threshold (high-low)</option></select></label>
-
-
-
- </div>
- <div id="grid" class="grid"></div>
- <div id="sentinel" style="height:30px"></div>
+<div class="viewtabs" role="tablist">
+<button class="viewtab active" data-view="inventoryView">Inventory</button>
+<button class="viewtab" data-view="collectionsView">Collections</button>
+<button class="viewtab" data-view="listsView">Lists &amp; Decks</button><button class="viewtab" data-view="portfolioView">Portfolio</button>
+</div></div></header>
+<section aria-label="Featured Sorcery artwork" class="ledger-hero" id="ledgerHero"><div class="ledger-hero-inner"><div><h2>Collect. Organize. Explore.</h2><p>Your Sorcery collection, brought to life.</p></div><div class="ledger-art-controls"><span class="art-credit" aria-live="polite"><strong class="art-title" id="ledgerArtTitle">Featured artwork</strong><span class="art-artist" id="ledgerArtArtist"></span></span><button aria-label="Previous featured artwork" id="ledgerArtPrev" title="Previous artwork" type="button">‹</button><button aria-label="Next featured artwork" id="ledgerArtNext" title="Next artwork" type="button">›</button><button aria-label="Switch to compact artwork" id="ledgerArtHide" title="Switch to compact artwork" type="button">−</button></div></div></section><div class="ledger-commandbar" id="ledgerCommandbar"><button aria-controls="baseFilters" aria-expanded="false" class="mobiletoggle" id="baseToggle" type="button"><span>Filters</span><span class="chev">▾</span></button><div class="toolbar" id="baseFilters">
+<input id="search" placeholder="Search cards... Separate terms with commas"/>
+<select id="setFilter"><option value="">All sets</option></select>
+<select id="rarityFilter"><option value="">All rarities</option></select>
+<select id="finishFilter"><option value="">All finishes</option></select>
+</div></div>
+<div aria-live="polite" class="catalogueStatus" id="catalogueLoadProgress" role="status" style="padding:8px 20px">Loading card catalogue...</div>
+<div aria-live="polite" id="ledgerViewStatus" role="status" style="max-width:2520px;margin:6px auto;min-height:18px;padding:0 22px;font-size:12px;color:var(--sorcery-text-muted)"></div>
+<main class="appview" id="inventoryView">
+<button aria-controls="quickFilters" aria-expanded="true" class="quicktoggle" id="quickToggle" type="button">
+<span>Quick filters</span><span class="chev">▾</span>
+</button>
+<div class="quickfilters" id="quickFilters">
+<div class="filterrow" data-tier="type"><span class="filtertitle">Type</span>
+<button class="chip" data-value="Avatar">Avatar</button><button class="chip" data-value="Minion">Minion</button><button class="chip" data-value="Magic">Magic</button><button class="chip" data-value="Aura">Aura</button><button class="chip" data-value="Artifact">Artifact</button><button class="chip" data-value="Site">Site</button>
+<button class="clearfilters" id="clearQuick">Clear quick filters</button>
+</div>
+<div class="filterrow" data-tier="element"><span class="filtertitle">Element</span>
+<button class="chip" data-value="Earth">Earth</button><button class="chip" data-value="Fire">Fire</button><button class="chip" data-value="Water">Water</button><button class="chip" data-value="Air">Air</button><button class="chip" data-value="None">None</button><button class="chip" data-value="Multi">Multi</button>
+</div>
+<div class="filterrow" data-tier="rarity"><span class="filtertitle">Rarity</span>
+<button class="chip" data-value="Unique">Unique</button><button class="chip" data-value="Elite">Elite</button><button class="chip" data-value="Exceptional">Exceptional</button><button class="chip" data-value="Ordinary">Ordinary</button>
+</div>
+</div>
+<div class="stats"> <select hidden="" id="ownershipFilter"><option value="all">All cards</option><option value="owned">Owned</option><option value="unowned">Unowned</option></select><div aria-label="Cards to show" class="ownershiptoggle" role="group"><button aria-pressed="true" data-ownership="all" type="button">All cards</button><button aria-pressed="false" data-ownership="owned" type="button">Owned</button><button aria-pressed="false" data-ownership="unowned" type="button">Unowned</button></div><div aria-label="Inventory density" class="ledger-view-modes" role="group"><button aria-pressed="true" data-ledger-density="compact" type="button">Compact</button><button aria-pressed="false" data-ledger-density="comfortable" type="button">Comfortable</button></div>
+<span class="resultcount"><b id="visibleCount">0</b> cards shown</span><label class="inventorysort"> <select aria-label="Inventory sort order" id="sortBy"><option value="name-asc">Name A-Z</option><option value="name-desc">Name Z-A</option><option value="set">Set</option><option value="rarity-asc">Rarity (Ordinary to Unique)</option><option value="rarity">Rarity (Unique to Ordinary)</option><option value="mana-asc">Mana cost (low-high)</option><option value="mana-desc">Mana cost (high-low)</option><option value="threshold-asc">Threshold (low-high)</option><option value="threshold-desc">Threshold (high-low)</option></select></label><div class="collectionfiles"> <details class="headmenu" id="importMenu"><summary>Import ▾</summary><div class="headmenuitems">
+<button id="curiosaBtn">Collection CSV</button>
+<button id="importBtn" title="Restore tracker-specific JSON backup">Ledger backup</button>
+</div></details> <details class="headmenu" id="exportMenu"><summary>Export ▾</summary><div class="headmenuitems">
+<button id="csvExportBtn">Collection CSV</button>
+<button id="cardNexusExportBtn" title="Export in CardNexus inventory CSV format">CardNexus CSV</button>
+<button id="exportBtn" title="Export tracker-specific JSON backup">Ledger backup</button>
+</div></details></div>
+</div>
+<div class="grid" id="grid"></div>
+<div id="sentinel" style="height:30px"></div>
 </main>
-<main id="collectionsView" class="appview" hidden>
- <div class="collectiongoalhead"><div><h2>Collections</h2><p>Track goals against your Inventory. These goals cover the whole catalogue.</p></div><label>Collection goal <select id="collectionGoal"><option value="distinct">Distinct cards</option><option value="printings">Every printing</option><option value="playset">Playable set</option></select></label></div>
- <section class="collectionprogress" aria-label="Collection completion"><div id="collectionGoalProgress" role="status"></div><progress id="collectionGoalBar" value="0" max="1" aria-label="Collection completion"></progress><p id="collectionGoalNote"></p></section>
- <div class="collectiongoalcontrols"><input id="collectionGoalSearch" aria-label="Search collection cards" placeholder="Search cards..."><div class="ownershiptoggle" role="group" aria-label="Collection progress filter"><button type="button" data-goal-filter="all" aria-pressed="true">All cards</button><button type="button" data-goal-filter="complete" aria-pressed="false">Complete</button><button type="button" data-goal-filter="missing" aria-pressed="false">Missing</button></div><span id="collectionGoalCount"></span></div>
- <div id="collectionGoalGrid" class="collectiongoalgrid"></div><button type="button" id="collectionGoalMore" hidden>Show more cards</button>
+<main class="appview" hidden="" id="collectionsView">
+<div class="collectiongoalhead"><div><h2>Collections</h2><p>Track goals against your Inventory. These goals cover the whole catalogue.</p></div><label>Collection goal <select id="collectionGoal"><option value="distinct">Distinct cards</option><option value="printings">Every printing</option><option value="playset">Playable set</option></select></label></div>
+<section aria-label="Collection completion" class="collectionprogress"><div id="collectionGoalProgress" role="status"></div><progress aria-label="Collection completion" id="collectionGoalBar" max="1" value="0"></progress><p id="collectionGoalNote"></p></section>
+<div class="collectiongoalcontrols"><input aria-label="Search collection cards" id="collectionGoalSearch" placeholder="Search cards..."/><div aria-label="Collection progress filter" class="ownershiptoggle" role="group"><button aria-pressed="true" data-goal-filter="all" type="button">All cards</button><button aria-pressed="false" data-goal-filter="complete" type="button">Complete</button><button aria-pressed="false" data-goal-filter="missing" type="button">Missing</button></div><span id="collectionGoalCount"></span></div>
+<div class="collectiongoalgrid" id="collectionGoalGrid"></div><button hidden="" id="collectionGoalMore" type="button">Show more cards</button>
 </main>
-<main id="listsView" class="appview" hidden>
- <div class="libraryhead"><button id="toggleListNav" type="button" aria-controls="listNav" aria-expanded="true">Hide Lists &amp; Decks</button><h2>Lists &amp; Decks</h2><button id="globalListImportBtn">Import list</button><button id="globalDeckImportBtn">Import deck</button><button id="newListBtn">New list</button><button class="primary" id="newDeckBtn">New deck</button></div>
- <div class="listlayout">
-  <aside class="listnav" id="listNav"></aside>
-  <section class="listworkspace" id="listWorkspace"><div class="emptyworkspace">Create a list or deck to get started.</div></section>
- </div>
+<main class="appview" hidden="" id="listsView">
+<div class="libraryhead"><button aria-controls="listNav" aria-expanded="true" id="toggleListNav" type="button">Hide Lists &amp; Decks</button><h2>Lists &amp; Decks</h2><button id="globalListImportBtn">Import list</button><button id="globalDeckImportBtn">Import deck</button><button id="newListBtn">New list</button><button class="primary" id="newDeckBtn">New deck</button></div>
+<div class="listlayout">
+<aside class="listnav" id="listNav"></aside>
+<section class="listworkspace" id="listWorkspace"><div class="emptyworkspace">Create a list or deck to get started.</div></section>
+</div>
 </main>
-<main id="portfolioView" class="appview" hidden>
- <div class="pfhead"><div><h2>Collection portfolio</h2><p>Market value of your physical cards, priced by exact printing.</p></div><button id="pfRefresh">Refresh prices</button></div>
- <div id="pfStatus" role="status" aria-live="polite"></div><div id="pfBody"></div>
+<main class="appview" hidden="" id="portfolioView">
+<div class="pfhead"><div><h2>Collection portfolio</h2><p>Market value of your physical cards, priced by exact printing.</p></div><button id="pfRefresh">Refresh prices</button></div>
+<div aria-live="polite" id="pfStatus" role="status"></div><div id="pfBody"></div>
 </main>
-<footer class="ledgerfooter">
- <nav aria-label="Site links">
-  <a href="https://sorcery.no">Sorcery.no</a><span aria-hidden="true">·</span>
-  <a href="https://sorcery.no/terms/">Terms of Service</a><span aria-hidden="true">·</span>
-  <a href="https://sorcery.no/privacy/">Privacy Policy</a><span aria-hidden="true">·</span>
-  <a href="https://sorcery.no/contact/">Contact</a><span aria-hidden="true">·</span>
-  <a href="https://ko-fi.com/ancientworkshop" target="_blank" rel="noopener noreferrer">Ko-fi</a><span aria-hidden="true">·</span>
-  <a href="https://www.paypal.com/donate/?hosted_button_id=D588S55W4AMZL" target="_blank" rel="noopener noreferrer">PayPal</a>
- </nav>
- <p>Sorcery.no is an independent community project. Not affiliated in any way with Erik's Curiosa.</p>
+<div class="ledger-prototype-note">Release Candidate preview · Existing Ledger workflows retained · Connected actions may use live services</div><footer class="ledgerfooter">
+<nav aria-label="Site links">
+<a href="https://sorcery.no">Sorcery.no</a><span aria-hidden="true">·</span>
+<a href="https://sorcery.no/terms/">Terms of Service</a><span aria-hidden="true">·</span>
+<a href="https://sorcery.no/privacy/">Privacy Policy</a><span aria-hidden="true">·</span>
+<a href="https://sorcery.no/contact/">Contact</a><span aria-hidden="true">·</span>
+<a href="https://ko-fi.com/ancientworkshop" rel="noopener noreferrer" target="_blank">Ko-fi</a><span aria-hidden="true">·</span>
+<a href="https://www.paypal.com/donate/?hosted_button_id=D588S55W4AMZL" rel="noopener noreferrer" target="_blank">PayPal</a>
+</nav>
+<p>Sorcery.no is an independent community project. Not affiliated in any way with Erik's Curiosa.</p>
 </footer>
 <div class="modalback" id="createListModal">
- <div class="modal" style="width:min(520px,100%)">
-  <h2 id="createListHeading">Create list</h2>
-  <div class="creategrid">
-   <label class="wide">Name<input id="createListName" maxlength="80" placeholder="e.g. Gothic Master Set"></label>
-   <label class="wide">Description<input id="createListDescription" maxlength="180" placeholder="Optional"></label>
-   <label class="wide">Tags<input id="createListTags" placeholder="Comma-separated, optional"></label>
-  </div>
-  <div class="modalactions"><button id="createListCancel">Cancel</button><button class="primary" id="createListConfirm">Create</button></div>
- </div>
+<div class="modal" style="width:min(520px,100%)">
+<h2 id="createListHeading">Create list</h2>
+<div class="creategrid">
+<label class="wide">Name<input id="createListName" maxlength="80" placeholder="e.g. Gothic Master Set"/></label>
+<label class="wide">Description<input id="createListDescription" maxlength="180" placeholder="Optional"/></label>
+<label class="wide">Tags<input id="createListTags" placeholder="Comma-separated, optional"/></label>
+</div>
+<div class="modalactions"><button id="createListCancel">Cancel</button><button class="primary" id="createListConfirm">Create</button></div>
+</div>
 </div>
 <div class="modalback" id="curiosaModal">
- <div class="modal">
-  <h2>Collection CSV import</h2>
-  <div id="curiosaSummary"></div>
-  <div class="importgrid">
-   <div class="importstat"><b id="ciRows">0</b>CSV entries</div>
-   <div class="importstat"><b id="ciCards">0</b>physical cards</div>
-   <div class="importstat"><b id="ciMatched">0</b>matched exactly</div>
-   <div class="importstat"><b id="ciProblems">0</b>need attention</div>
-  </div>
-  <div class="importissues" id="curiosaIssues">No problems found.</div>
-  <div id="curiosaReportActions" hidden><button type="button" id="curiosaCopyReport">Copy missing-card report</button> <a href="https://sorcery.no/contact" target="_blank" rel="noopener noreferrer">Report missing cards</a><p>Send the report through our contact form. Include a card image or reference link if available. Missing cards are reviewed and added manually.</p></div>
-  <div class="modalactions">
-   <button id="curiosaCancel">Cancel</button>
-   <button id="curiosaAdd">Add to collection</button>
-   <button id="curiosaConfirm">Replace collection</button>
-  </div>
- </div>
+<div class="modal">
+<h2>Collection CSV import</h2>
+<div id="curiosaSummary"></div>
+<div class="importgrid">
+<div class="importstat"><b id="ciRows">0</b>CSV entries</div>
+<div class="importstat"><b id="ciCards">0</b>physical cards</div>
+<div class="importstat"><b id="ciMatched">0</b>matched exactly</div>
+<div class="importstat"><b id="ciProblems">0</b>need attention</div>
 </div>
-
+<div class="importissues" id="curiosaIssues">No problems found.</div>
+<div hidden="" id="curiosaReportActions"><button id="curiosaCopyReport" type="button">Copy missing-card report</button> <a href="https://sorcery.no/contact" rel="noopener noreferrer" target="_blank">Report missing cards</a><p>Send the report through our contact form. Include a card image or reference link if available. Missing cards are reviewed and added manually.</p></div>
+<div class="modalactions">
+<button id="curiosaCancel">Cancel</button>
+<button id="curiosaAdd">Add to collection</button>
+<button id="curiosaConfirm">Replace collection</button>
+</div>
+</div>
+</div>
 <div class="modalback" id="quantityModal">
- <form class="modal" id="quantityForm" style="width:min(460px,100%)" novalidate>
-  <h2>Add card</h2>
-  <div class="quantitycard"><img id="quantityCardImg" alt=""><div><strong id="quantityCardName"></strong><span id="quantityCardMeta"></span><span id="quantityDestination"></span></div></div>
-  <label class="quantityfield" for="quantityInput">Number of copies<input id="quantityInput" type="text" inputmode="numeric" autocomplete="off" value="1" aria-describedby="quantityError quantityWarning"></label>
-  <div class="quantityerror" id="quantityError" aria-live="polite"></div>
-  <div class="quantitywarning" id="quantityWarning" role="alert" hidden></div>
-  <div class="modalactions"><button type="button" id="quantityCancel">Cancel</button><button class="primary" type="submit" id="quantityConfirm">Add</button></div>
- </form>
+<form class="modal" id="quantityForm" novalidate="" style="width:min(460px,100%)">
+<h2>Add card</h2>
+<div class="quantitycard"><img alt="" id="quantityCardImg"/><div><strong id="quantityCardName"></strong><span id="quantityCardMeta"></span><span id="quantityDestination"></span></div></div>
+<label class="quantityfield" for="quantityInput">Number of copies<input aria-describedby="quantityError quantityWarning" autocomplete="off" id="quantityInput" inputmode="numeric" type="text" value="1"/></label>
+<div aria-live="polite" class="quantityerror" id="quantityError"></div>
+<div class="quantitywarning" hidden="" id="quantityWarning" role="alert"></div>
+<div class="modalactions"><button id="quantityCancel" type="button">Cancel</button><button class="primary" id="quantityConfirm" type="submit">Add</button></div>
+</form>
 </div>
-
-
-<div class="inspectback" id="inspectBack" aria-hidden="true">
- <button class="inspectclose" id="inspectClose" aria-label="Close card inspector">×</button>
- <div class="inspectmodal" role="dialog" aria-modal="true" aria-label="Card inspector">
-  <img class="inspectimg" id="inspectImg" alt="">
- </div>
+<div aria-hidden="true" class="inspectback" id="inspectBack">
+<button aria-label="Close card inspector" class="inspectclose" id="inspectClose">×</button>
+<div aria-label="Card inspector" aria-modal="true" class="inspectmodal" role="dialog">
+<img alt="" class="inspectimg" id="inspectImg"/>
 </div>
-<button class="ledgerjumpcontrol" id="ledgerJumpControl" type="button" aria-label="Return to Ledger controls" aria-hidden="true" title="Return to Ledger controls"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 10l6-6 6 6M12 4v16"/></svg></button>
-<dialog id="ledgerSettingsDialog" aria-labelledby="ledgerSettingsHeading"><div class="settingshead"><h2 id="ledgerSettingsHeading">Overview &amp; settings</h2><button type="button" id="ledgerSettingsClose" aria-label="Close settings">Close</button></div><h3>Collection</h3><div class="overviewstats">  <span><b id="totalOwned">0</b> physical cards owned</span>  <span><b id="uniqueOwned">0</b> variants owned</span><span><b id="ledgerCollectionValue">-</b> <span id="ledgerValueLabel">estimated value (USD)</span></span></div><p id="ledgerPriceCoverage"></p><details id="ledgerPriceSettings" style="margin-top:20px"><summary style="cursor:pointer">Prices &amp; Currency</summary><div style="display:grid;gap:12px;margin-top:12px"><label class="themecontrol">Price source<select id="ledgerPriceSource"><option value="tcgplayer">TCGplayer</option><option value="trolls">Trolls of the Realm</option><option value="cardmarket">Cardmarket</option></select></label><label class="themecontrol">Display currency<select id="ledgerPriceCurrency"><option value="USD">USD - US dollar</option><option value="EUR">EUR - Euro</option><option value="NOK">NOK - Norwegian krone</option></select></label><p id="ledgerPricingStatus" role="status" style="font-size:12px"></p><p style="font-size:12px;color:var(--sorcery-text-muted)">Missing prices show Unavailable and are excluded from totals. Cardmarket uses lowest listing prices; Trolls includes retained asking prices for out-of-stock listings, labelled separately. Their last availability and last price-change dates are unknown. Daily ECB reference rates convert values. History uses the latest saved rate for the entire series. Preferences are saved in this browser for the active account.</p></div></details><h3>Appearance</h3>  <label class="themecontrol" for="themeSelect"><span>Theme</span><select id="themeSelect"><option value="sorcery">Sorcery</option><option value="light">Light</option><option value="void">Void</option><option value="parchment">Parchment</option></select></label><div class="ledger-donation-settings" style="margin-top:22px;padding-top:16px;border-top:1px solid var(--sorcery-border)"><h3 style="margin:0 0 8px">Donations</h3><p style="font-size:12px;color:var(--sorcery-text-muted);margin:0 0 10px">Optional donations. Ledger remains free to use.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a href="https://ko-fi.com/ancientworkshop" target="_blank" rel="noopener noreferrer" style="color:var(--sorcery-text-accent);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center">Ko-fi ↗</a><a href="https://www.paypal.com/donate/?hosted_button_id=D588S55W4AMZL" target="_blank" rel="noopener noreferrer" style="color:var(--sorcery-text-accent);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center">PayPal ↗</a></div></div><details class="storagedetails"><summary>Storage &amp; backups</summary>  <div class="status">Local copy: <b id="saved">not created</b></div>  <div class="status">Backup: <b id="backup">none</b></div>  <span><b id="changes">0</b> changes since baseline</span> <div class="notice"><span id="noticeText">Loading catalogue from api.sorcery.no...</span></div> <div class="catalogueStatus" id="catalogueStatus">Catalogue: loading...</div></details></dialog>
+</div>
+<button aria-hidden="true" aria-label="Return to Ledger controls" class="ledgerjumpcontrol" id="ledgerJumpControl" title="Return to Ledger controls" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M6 10l6-6 6 6M12 4v16"></path></svg></button>
+<dialog aria-labelledby="ledgerSettingsHeading" id="ledgerSettingsDialog"><div class="settingshead"><h2 id="ledgerSettingsHeading">Overview &amp; settings</h2><button aria-label="Close settings" id="ledgerSettingsClose" type="button">Close</button></div><h3>Collection</h3><div class="overviewstats"> <span><b id="totalOwned">0</b> physical cards owned</span> <span><b id="uniqueOwned">0</b> variants owned</span><span><b id="ledgerCollectionValue">-</b> <span id="ledgerValueLabel">estimated value (USD)</span></span></div><p id="ledgerPriceCoverage"></p><details id="ledgerPriceSettings" style="margin-top:20px"><summary style="cursor:pointer">Prices &amp; Currency</summary><div style="display:grid;gap:12px;margin-top:12px"><label class="themecontrol">Price source<select id="ledgerPriceSource"><option value="tcgplayer">TCGplayer</option><option value="trolls">Trolls of the Realm</option><option value="cardmarket">Cardmarket</option></select></label><label class="themecontrol">Display currency<select id="ledgerPriceCurrency"><option value="USD">USD - US dollar</option><option value="EUR">EUR - Euro</option><option value="NOK">NOK - Norwegian krone</option></select></label><p id="ledgerPricingStatus" role="status" style="font-size:12px"></p><p style="font-size:12px;color:var(--sorcery-text-muted)">Missing prices show Unavailable and are excluded from totals. Cardmarket uses lowest listing prices; Trolls includes retained asking prices for out-of-stock listings, labelled separately. Their last availability and last price-change dates are unknown. Daily ECB reference rates convert values. History uses the latest saved rate for the entire series. Preferences are saved in this browser for the active account.</p></div></details><h3>Appearance</h3> <label class="themecontrol" for="themeSelect"><span>Theme</span><select id="themeSelect"><option value="sorcery">Sorcery</option><option value="light">Light</option><option value="void">Void</option><option value="parchment">Parchment</option></select></label><div class="ledger-donation-settings" style="margin-top:22px;padding-top:16px;border-top:1px solid var(--sorcery-border)"><h3 style="margin:0 0 8px">Donations</h3><p style="font-size:12px;color:var(--sorcery-text-muted);margin:0 0 10px">Optional donations. Ledger remains free to use.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a href="https://ko-fi.com/ancientworkshop" rel="noopener noreferrer" style="color:var(--sorcery-text-accent);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center" target="_blank">Ko-fi ↗</a><a href="https://www.paypal.com/donate/?hosted_button_id=D588S55W4AMZL" rel="noopener noreferrer" style="color:var(--sorcery-text-accent);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center" target="_blank">PayPal ↗</a></div></div><details class="storagedetails"><summary>Storage &amp; backups</summary> <div class="status">Local copy: <b id="saved">not created</b></div> <div class="status">Backup: <b id="backup">none</b></div> <span><b id="changes">0</b> changes since baseline</span> <div class="notice"><span id="noticeText">Loading catalogue from api.sorcery.no...</span></div> <div class="catalogueStatus" id="catalogueStatus">Catalogue: loading...</div></details></dialog>
 <script>
 const CATALOGUE_URL='https://api.sorcery.no/cards';
 const IMAGE_BASE='https://images.sorcery.no/';
@@ -565,6 +778,11 @@ function qualifyingVariants(c){
 }
 function preferredVariant(c){
  const vs=qualifyingVariants(c);
+ const standard=vs.filter(v=>String(v.finish||'').toLowerCase()==='standard');
+ // Respect explicit finish filtering. Otherwise show Standard by default,
+ // preferring an owned Standard printing when one exists.
+ if(!$('finishFilter').value && standard.length)
+  return standard.find(v=>(inv.get(v.slug)||0)>0)||standard[0];
  return vs.find(v=>(inv.get(v.slug)||0)>0)||vs[0]||c.variants[0];
 }
 function validateRawCatalogue(raw){
@@ -1614,7 +1832,6 @@ document.querySelectorAll('.viewtab').forEach(b=>b.onclick=()=>switchLedgerView(
  else $('saved').title='Persistent storage was not granted; exported backups remain recommended';
 }catch(e){const message='Could not load the catalogue: '+e.message;$('noticeText').textContent=message;const progress=$('catalogueLoadProgress');if(progress){progress.hidden=false;progress.textContent=message;}console.error(e)}})();
 </script>
-
 <script>
 (() => {
   // Skip if this version already includes deck sharing.
@@ -2101,33 +2318,31 @@ decode = async function(token) {
 };
 })();
 </script>
-
-<div id="ledgerStartupError" hidden role="alert" style="padding:12px 18px;border:1px solid var(--sorcery-border)"><span id="ledgerStartupErrorText"></span> <button id="ledgerStartupRetry" type="button">Retry account connection</button></div>
-<div id="ledgerSyncGate" class="syncgate" hidden role="status">Opening your Ledger…</div>
-<dialog id="ledgerAccountDialog" class="accountdialog" aria-labelledby="ledgerAccountTitle">
- <div class="accountdialoghead"><h2 id="ledgerAccountTitle">Account &amp; sharing</h2><button id="ledgerAccountClose" type="button">Close</button></div>
- <p class="accounthelp">Your collection, lists and decks save automatically while signed in. Changes made offline stay on this device until it reconnects. New records are private.</p>
- <label>Manage visibility<select id="ledgerCloudTarget"></select></label>
- <div class="accountfields"><label id="ledgerCollectionNameLabel">Collection name<input id="ledgerCloudName" maxlength="100"></label><label>Visibility<select id="ledgerCloudVisibility"><option value="private">Private - only you</option><option value="unlisted">Unlisted - anyone with the link</option><option value="public">Public - discoverable by everyone</option></select></label></div>
- <p id="ledgerVisibilityNote" class="accounthelp"></p>
- <div class="accountactions"><button id="ledgerCloudCopyLink" type="button">Copy share link</button><button id="ledgerSyncRetry" type="button">Retry connection</button></div>
- <input id="ledgerCloudShareURL" aria-label="Share link" readonly hidden>
- <p id="ledgerCloudStatus" role="status" aria-live="polite"></p>
- <div id="ledgerSyncConflicts"></div>
- <div id="ledgerExtraCollections"></div>
+<div hidden="" id="ledgerStartupError" role="alert" style="padding:12px 18px;border:1px solid var(--sorcery-border)"><span id="ledgerStartupErrorText"></span> <button id="ledgerStartupRetry" type="button">Retry account connection</button></div>
+<div class="syncgate" hidden="" id="ledgerSyncGate" role="status">Opening your Ledger…</div>
+<dialog aria-labelledby="ledgerAccountTitle" class="accountdialog" id="ledgerAccountDialog">
+<div class="accountdialoghead"><h2 id="ledgerAccountTitle">Account &amp; sharing</h2><button id="ledgerAccountClose" type="button">Close</button></div>
+<p class="accounthelp">Your collection, lists and decks save automatically while signed in. Changes made offline stay on this device until it reconnects. New records are private.</p>
+<label>Manage visibility<select id="ledgerCloudTarget"></select></label>
+<div class="accountfields"><label id="ledgerCollectionNameLabel">Collection name<input id="ledgerCloudName" maxlength="100"/></label><label>Visibility<select id="ledgerCloudVisibility"><option value="private">Private - only you</option><option value="unlisted">Unlisted - anyone with the link</option><option value="public">Public - discoverable by everyone</option></select></label></div>
+<p class="accounthelp" id="ledgerVisibilityNote"></p>
+<div class="accountactions"><button id="ledgerCloudCopyLink" type="button">Copy share link</button><button id="ledgerSyncRetry" type="button">Retry connection</button></div>
+<input aria-label="Share link" hidden="" id="ledgerCloudShareURL" readonly=""/>
+<p aria-live="polite" id="ledgerCloudStatus" role="status"></p>
+<div id="ledgerSyncConflicts"></div>
+<div id="ledgerExtraCollections"></div>
 </dialog>
-<dialog id="ledgerMigrationDialog" class="accountdialog" aria-labelledby="ledgerMigrationTitle">
- <h2 id="ledgerMigrationTitle">Bring your browser data into your account?</h2>
- <p id="ledgerMigrationDetails"></p>
- <div class="accountactions"><button id="ledgerMigrationCopy" type="button">Copy browser data to my account</button><button id="ledgerMigrationEmpty" type="button">Start with an empty account</button></div>
+<dialog aria-labelledby="ledgerMigrationTitle" class="accountdialog" id="ledgerMigrationDialog">
+<h2 id="ledgerMigrationTitle">Bring your browser data into your account?</h2>
+<p id="ledgerMigrationDetails"></p>
+<div class="accountactions"><button id="ledgerMigrationCopy" type="button">Copy browser data to my account</button><button id="ledgerMigrationEmpty" type="button">Start with an empty account</button></div>
 </dialog>
-<dialog id="deckTableDialog" class="decktablemodal" aria-labelledby="deckTableTitle"><div class="accountdialoghead"><h2 id="deckTableTitle"></h2><button type="button" onclick="document.getElementById('deckTableDialog').close()">Close</button></div><p>Click a card to inspect it. This view is read-only.</p><div id="deckTableActions" class="tableactions" hidden></div><div id="deckTableContent"></div></dialog>
-<dialog id="deckTableInspect" aria-label="Card inspector"><button type="button" onclick="document.getElementById('deckTableInspect').close()" aria-label="Close card inspector"><span class="tableinspectframe"><img id="deckTableInspectImage" alt=""></span><span class="tableclosehint">Click to close</span></button></dialog>
-<dialog id="ledgerSharedDialog" class="accountdialog decktablemodal" aria-labelledby="ledgerSharedTitle">
- <div class="accountdialoghead"><h2 id="ledgerSharedTitle">Shared Ledger record</h2><button id="ledgerSharedClose" type="button">Close</button></div>
- <p id="ledgerSharedDetails"></p><div class="tableactions"><button id="ledgerSharedImport" type="button">Add a private copy to my Ledger</button><span>Optional - browse without saving a copy.</span></div><div id="ledgerSharedTable"></div>
+<dialog aria-labelledby="deckTableTitle" class="decktablemodal" id="deckTableDialog"><div class="accountdialoghead"><h2 id="deckTableTitle"></h2><button onclick="document.getElementById('deckTableDialog').close()" type="button">Close</button></div><p>Click a card to inspect it. This view is read-only.</p><div class="tableactions" hidden="" id="deckTableActions"></div><div id="deckTableContent"></div></dialog>
+<dialog aria-label="Card inspector" id="deckTableInspect"><button aria-label="Close card inspector" onclick="document.getElementById('deckTableInspect').close()" type="button"><span class="tableinspectframe"><img alt="" id="deckTableInspectImage"/></span><span class="tableclosehint">Click to close</span></button></dialog>
+<dialog aria-labelledby="ledgerSharedTitle" class="accountdialog decktablemodal" id="ledgerSharedDialog">
+<div class="accountdialoghead"><h2 id="ledgerSharedTitle">Shared Ledger record</h2><button id="ledgerSharedClose" type="button">Close</button></div>
+<p id="ledgerSharedDetails"></p><div class="tableactions"><button id="ledgerSharedImport" type="button">Add a private copy to my Ledger</button><span>Optional - browse without saving a copy.</span></div><div id="ledgerSharedTable"></div>
 </dialog>
-
 <script>
 (() => {
  const API='https://api.sorcery.no',STATE_KEY='ledger-autosync-v1',REMEMBER='ledger-last-account-v1';
@@ -2575,7 +2790,6 @@ decode = async function(token) {
  window.LedgerSync={portfolioHistory,start,signedIn:()=>!!active?.user,shareRecord,logout};
 })();
 </script>
-
 <script>
 (() => {
  const menu=$('ledgerUserMenu'),dialog=$('ledgerSettingsDialog');
@@ -2601,5 +2815,50 @@ decode = async function(token) {
  const prior=applyFilters;applyFilters=function(...args){ownership();return prior.apply(this,args);};ownership();
 })();
 </script>
-</body></html>
-
+<script>
+/* Artwork presentation only. All inventory, import/export and API handlers remain original. */
+(function(){
+ const arts=[['Rift Valley','Dan Seagrave','art-1.png'],['Boneyard','Dan Seagrave','art-2.png'],['Free City','Ian Miller','art-3.png'],['Forsaken Crypt','Mattias Frisk','art-4.png'],['Darkest Dungeon','Pedro Ferreira','art-5.png'],['Bottomless Pit','Dan Seagrave','art-6.png']];
+ const hero=document.getElementById('ledgerHero'),title=document.getElementById('ledgerArtTitle'),artist=document.getElementById('ledgerArtArtist');
+ if(!hero)return;
+ let index=Math.floor(Math.random()*arts.length),mode='expanded';
+ try{
+  const saved=sessionStorage.getItem('ledger-prototype-art');
+  if(saved!==null&&Number.isInteger(+saved)&&+saved>=0&&+saved<arts.length)index=+saved;
+  const stored=localStorage.getItem('ledger-v3-art-mode');
+  if(['expanded','compact'].includes(stored))mode=stored;
+ }catch(e){}
+ function render(){
+  hero.style.backgroundImage='url("'+arts[index][2]+'")';
+  title.textContent=arts[index][0];
+  artist.textContent='Art by '+arts[index][1];
+  hero.hidden=false;
+  hero.dataset.artMode=mode;
+  const sizeButton=document.getElementById('ledgerArtHide');
+  const compact=mode==='compact';
+  sizeButton.textContent=compact?'⤢':'−';
+  sizeButton.setAttribute('aria-label',compact?'Expand artwork':'Compact artwork');
+  sizeButton.title=compact?'Expand artwork':'Compact artwork';
+  document.querySelectorAll('[data-ledger-art-mode]').forEach(b=>{
+   const selected=b.dataset.ledgerArtMode===mode;
+   b.setAttribute('aria-pressed',String(selected));
+   b.textContent=(selected?'✓ ':'')+({'expanded':'Expanded banner','compact':'Compact banner'}[b.dataset.ledgerArtMode]);
+  });
+  try{sessionStorage.setItem('ledger-prototype-art',String(index))}catch(e){}
+ }
+ function setMode(next){mode=next;try{localStorage.setItem('ledger-v3-art-mode',mode);localStorage.removeItem('ledger-prototype-hide-art')}catch(e){}render()}
+ function next(step){index=(index+step+arts.length)%arts.length;render()}
+ document.getElementById('ledgerArtPrev').addEventListener('click',()=>next(-1));
+ document.getElementById('ledgerArtNext').addEventListener('click',()=>next(1));
+ document.getElementById('ledgerArtHide').addEventListener('click',()=>setMode(mode==='expanded'?'compact':'expanded'));
+ document.querySelectorAll('[data-ledger-art-mode]').forEach(b=>b.addEventListener('click',()=>{setMode(b.dataset.ledgerArtMode);document.getElementById('ledgerUserMenu').open=false}));
+ document.getElementById('ledgerArtNextMenu').addEventListener('click',()=>{next(1);document.getElementById('ledgerUserMenu').open=false});
+ render();
+})();
+</script>
+<script>(()=>{
+ const buttons=[...document.querySelectorAll('[data-ledger-density]')];
+ function setDensity(v){document.body.dataset.ledgerDensity=v;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ledgerDensity===v)));try{localStorage.setItem('ledger-prototype-density',v)}catch(e){}}
+ buttons.forEach(b=>b.addEventListener('click',()=>setDensity(b.dataset.ledgerDensity)));
+ let saved='compact';try{saved=localStorage.getItem('ledger-prototype-density')||'compact'}catch(e){}setDensity(saved==='comfortable'?'comfortable':'compact');
+})();</script></body></html>
