@@ -442,7 +442,7 @@ main#inventoryView{padding-top:7px!important}
 <div class="top">
 <h1><a aria-label="Ledger - return to Sorcery.no" class="ledgerhomelink" href="https://sorcery.no">Ledger</a> <small style="color:var(--sorcery-text-subtle);font:12px system-ui">Release Candidate</small></h1>
 <input accept=".csv,text/csv" hidden="" id="curiosaFile" type="file"/>
-<input accept=".json,application/json" hidden="" id="fileInput" type="file"/>
+<input accept=".json,.csv,application/json,text/csv" hidden="" id="fileInput" type="file"/>
 <input accept=".json,application/json" hidden="" id="deckFileInput" type="file"/>
 <input accept=".json,application/json" hidden="" id="listFileInput" type="file"/>
 <div class="ledgeraccount"><details class="headmenu" id="ledgerSupportMenu"><summary>Support Sorcery.no</summary><div class="headmenuitems"><a href="https://ko-fi.com/ancientworkshop" rel="noopener noreferrer" target="_blank">Ko-fi</a><a href="https://www.paypal.com/donate/?hosted_button_id=D588S55W4AMZL" rel="noopener noreferrer" target="_blank">PayPal</a></div></details><a href="https://sorcery.no/" id="ledgerAccountLogin">Log in</a><details class="headmenu" id="ledgerUserMenu"><summary aria-label="User settings"><img alt="" height="28" hidden="" id="ledgerAccountAvatar" referrerpolicy="no-referrer" width="28"/><span id="ledgerAccountName"></span><span id="ledgerGuestLabel">Settings</span><span aria-hidden="true">▾</span></summary><div class="headmenuitems"><button id="ledgerSettingsOpen" type="button">Overview &amp; settings</button><button id="ledgerPricesOpen" type="button">Prices &amp; Currency</button><div class="ledger-settings-separator" role="separator"></div><div class="ledger-settings-label">Featured artwork</div><button type="button" data-ledger-art-mode="expanded">Expanded banner</button><button type="button" data-ledger-art-mode="compact">Compact banner</button><button type="button" id="ledgerArtNextMenu">Next artwork</button><button hidden="" id="ledgerAccountSaves" type="button">Account &amp; sharing</button><button hidden="" id="ledgerLogout" type="button">Log out</button></div></details><span aria-label="Checking account" id="ledgerSyncStatus" role="img" tabindex="0" title="Checking account"></span></div>
@@ -482,7 +482,7 @@ main#inventoryView{padding-top:7px!important}
 <div class="stats"> <select hidden="" id="ownershipFilter"><option value="all">All cards</option><option value="owned">Owned</option><option value="unowned">Unowned</option></select><div aria-label="Cards to show" class="ownershiptoggle" role="group"><button aria-pressed="true" data-ownership="all" type="button">All cards</button><button aria-pressed="false" data-ownership="owned" type="button">Owned</button><button aria-pressed="false" data-ownership="unowned" type="button">Unowned</button></div><div aria-label="Inventory density" class="ledger-view-modes" role="group"><button aria-pressed="true" data-ledger-density="compact" type="button">Compact</button><button aria-pressed="false" data-ledger-density="comfortable" type="button">Comfortable</button></div>
 <span class="resultcount"><b id="visibleCount">0</b> cards shown</span><label class="inventorysort"> <select aria-label="Inventory sort order" id="sortBy"><option value="name-asc">Name A-Z</option><option value="name-desc">Name Z-A</option><option value="set">Set</option><option value="rarity-asc">Rarity (Ordinary to Unique)</option><option value="rarity">Rarity (Unique to Ordinary)</option><option value="mana-asc">Mana cost (low-high)</option><option value="mana-desc">Mana cost (high-low)</option><option value="threshold-asc">Threshold (low-high)</option><option value="threshold-desc">Threshold (high-low)</option></select></label><div class="collectionfiles"> <details class="headmenu" id="importMenu"><summary>Import ▾</summary><div class="headmenuitems">
 <button id="curiosaBtn">Collection CSV</button>
-<button id="importBtn" title="Restore tracker-specific JSON backup">Ledger backup</button>
+<button id="importBtn" title="Restore a Ledger JSON backup; collection CSV files are also recognized">Ledger backup (JSON)</button>
 </div></details> <details class="headmenu" id="exportMenu"><summary>Export ▾</summary><div class="headmenuitems">
 <button id="csvExportBtn">Collection CSV</button>
 <button id="cardNexusExportBtn" title="Export in CardNexus inventory CSV format">CardNexus CSV</button>
@@ -749,10 +749,10 @@ function imageUrl(slug){
  const raw=window.__rawCatalogue;
  if(imageUrl.catalogue!==raw||!imageUrl.printings){imageUrl.catalogue=raw;imageUrl.printings=new Map((raw||[]).flatMap(c=>(c.printings||[]).map(p=>[p.slug,p])))}
  const p=imageUrl.printings.get(slug);
- if(p?.meta?.product==='Curio')return IMAGE_BASE+(p.imageKey||'curio-placeholder.png').split('/').map(encodeURIComponent).join('/');
+ if(p?.meta?.product==='Curio'||String(slug).startsWith('aw-promo-'))return IMAGE_BASE+(p.imageKey||'curio-placeholder.png').split('/').map(encodeURIComponent).join('/');
  return IMAGE_BASE+encodeURIComponent(slug)+'.png';
 }
-function fallbackImageUrl(slug){if(String(slug).startsWith('aw-curio-'))return IMAGE_BASE+'curio-placeholder.png';return IMAGE_FALLBACK_BASE+encodeURIComponent(slug)+'.png'}
+function fallbackImageUrl(slug){if(/^aw-(?:curio|promo)-/.test(String(slug)))return IMAGE_BASE+'curio-placeholder.png';return IMAGE_FALLBACK_BASE+encodeURIComponent(slug)+'.png'}
 function setCardImage(img,slug,onFinalError=null){
  if(!img||!slug)return;
  img.dataset.fallbackTried='0';
@@ -1105,6 +1105,16 @@ async function exportBackup(){
  a.href=URL.createObjectURL(blob);a.download=`ledger-backup-${now.slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
  meta.baselineRevision=meta.revision;meta.lastExported=now;saveMeta();
 }
+// File chooser labels and extensions are hints. Recognize collection CSV content
+// before invoking a JSON-only importer; previewing never changes stored quantities.
+async function importCollectionOrBackup(file){
+ const content=await file.text();
+ const trimmed=content.replace(/^\uFEFF/,'').trimStart();
+ if(trimmed.startsWith('{')||trimmed.startsWith('['))return importBackup(file);
+ const rows=parseCSV(content);
+ if(detectCSVFormat(rows)){previewCollectionCSV(rows);return;}
+ throw new Error('Unrecognized file. Choose a CardNexus/ Ledger collection CSV or a Ledger JSON backup.');
+}
 async function importBackup(file){
  const o=JSON.parse(await file.text());if(o.format!=='sorcery-collection'||!Array.isArray(o.inventory))throw new Error('Not a compatible Ledger backup');
  if(Number(o.schemaVersion||1)>3)throw new Error('This Ledger backup was created by a newer backup format.');
@@ -1132,7 +1142,7 @@ $('clearQuick').onclick=()=>{
 ['search','setFilter','rarityFilter','finishFilter','ownershipFilter','sortBy'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',()=>{applyFilters();saveUIState()}));
 $('search').addEventListener('click',e=>e.currentTarget.select());
 $('exportBtn').onclick=()=>{exportBackup();$('exportMenu')?.removeAttribute('open')};$('importBtn').onclick=()=>{$('fileInput').click();$('importMenu')?.removeAttribute('open')};
-$('fileInput').onchange=async e=>{try{if(e.target.files[0])await importBackup(e.target.files[0])}catch(err){alert(err.message)}};
+$('fileInput').onchange=async e=>{try{if(e.target.files[0])await importCollectionOrBackup(e.target.files[0])}catch(err){alert(err.message)}};
 new IntersectionObserver(entries=>{if(entries[0].isIntersecting&&rendered<filtered.length)renderMore()},{rootMargin:'1000px'}).observe($('sentinel'));
 
 
@@ -1249,7 +1259,12 @@ function resolveCardNexusRow(row){
  // array. The latter is intentionally presentation-oriented and proved to be
  // the wrong dependency for an interchange importer.
  const isCurio=/ - Curios$/i.test(row.expansion||'')||normText(row.variant)==='curio';
- const importedName=isCurio&&String(row.productId)==='164677'&&normText(row.name)==='reckless spire'?'Reckless Squire':row.name;
+ const curioAliases={
+  '164677':{source:'reckless spire',canonical:'Reckless Squire'},
+  '164689':{source:'toll bridge',canonical:'Troll Bridge'}
+ };
+ const alias=curioAliases[String(row.productId)];
+ const importedName=isCurio&&alias&&normText(row.name)===alias.source?alias.canonical:row.name;
  const rawCard=(window.__rawCatalogue||[]).find(c=>normText(c.name)===normText(importedName));
  if(!rawCard)return {status:'unmatched',row,reason:'Card name not found in official catalogue'};
  const set=officialExpansion(isCurio?String(row.expansion).replace(/ - Curios$/i,''):row.expansion),finish=String(row.finish||'').trim(),product=isCurio?'Curio':officialProduct(String(row.variant||'').trim());
@@ -1325,7 +1340,7 @@ async function importInventoryFromCSV(mode){
  finally{csvImportBusy=false;$('curiosaAdd').disabled=!pendingCuriosaImport?.matched.length;$('curiosaConfirm').disabled=!pendingCuriosaImport?.matched.length}
 }
 $('curiosaBtn').onclick=()=>{$('curiosaFile').value='';$('curiosaFile').click();$('importMenu')?.removeAttribute('open')};
-$('curiosaFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{previewCollectionCSV(parseCSV(await f.text()))}catch(err){alert('Could not import collection CSV: '+err.message)}};
+$('curiosaFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{await importCollectionOrBackup(f)}catch(err){alert('Could not import collection CSV: '+err.message)}};
 $('curiosaConfirm').onclick=()=>importInventoryFromCSV('replace');
 $('curiosaCopyReport').onclick=async()=>{
  const pending=pendingCuriosaImport;if(!pending)return;
